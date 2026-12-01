@@ -8,11 +8,12 @@ import (
 
 func main() {
 	input, err := os.Open("input")
-	defer input.Close()
-
 	if err != nil {
 		fmt.Printf("Unable to open file: %v\n", err)
 	}
+
+	defer input.Close()
+
 	scanner := bufio.NewScanner(input)
 	scanner.Split(bufio.ScanLines)
 
