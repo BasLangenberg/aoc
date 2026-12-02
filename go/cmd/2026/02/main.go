@@ -54,6 +54,7 @@ func main() {
 		Count    int
 		Furthest string
 		Inst     string
+		Jump     int
 	}
 
 	moves = 0
@@ -71,37 +72,20 @@ func main() {
 	}
 
 	for pos, instruction := range ring {
-		pos++
-		moves = 1
-		for {
-			moves++
-			if pos >= len(ring) {
-				pos = 0
-			}
-			if instruction == ring[pos] {
-				break
+		inst := instruction_details[instruction]
+		for i := 5; i > 0; i-- {
+		    	checkcount := pos - i
+			if checkcount < 0 {
+				checkcount = len(ring) + (pos - i)
 			}
 
-			if moves == 5 {
-				inst := instruction_details[instruction]
-				//checkcount := 0
-				//for i := 0; i > 4; i++ {
-				//	if pos-i < 0 {
-				//		checkcount = 6 - (pos - i)
-				//	} else {
-				//		checkcount = pos - i
-				//	}
-				//	check := instruction_details[ring[checkcount]]
-				//	if check.Count > 0 {
-				//		inst.Furthest = ring[checkcount]
-				//		break
-				//	}
-				//}
+			check := instruction_details[ring[checkcount]]
+			if check.Count > 0 {
+				inst.Furthest = check.Inst
+				inst.Jump = i
 				instruction_details[instruction] = inst
-				//fmt.Println(moves)
 				break
 			}
-			pos++
 		}
 	}
 
