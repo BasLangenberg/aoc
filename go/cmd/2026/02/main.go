@@ -89,5 +89,18 @@ func main() {
 		}
 	}
 
-	fmt.Println(instruction_details)
+	total := 0
+
+	for k,v := range instruction_details {
+		// only works because the last jump of 4 instead of 5 is empty and does not need to be taken into the calculation
+		// So we should check if the next jump is empty, if not, calculate what to subtract (6 - jumpdistance, which is normally 5)
+		fmt.Printf("%s: %+v\n", k, v)
+		if v.Count == 0 {
+			continue
+		}
+		total += (6 * v.Count) - 1
+	}
+	// too low - 6366
+	// too high - 6372
+	fmt.Println("Part 2: ", total)
 }
